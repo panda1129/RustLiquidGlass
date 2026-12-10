@@ -1,0 +1,136 @@
+{
+  "apps": {
+    "original": {
+      "phases": {
+        "drag": {
+          "gestures": 32,
+          "frames": 2391,
+          "cpu_ms_per_frame": 12.318388881221246,
+          "gpu_ms_per_frame": 4.951058985361773,
+          "cpu_with_sf_ms_per_frame": 16.087026,
+          "gap_count": 997,
+          "gaps_over_25_ms": 0,
+          "p95_gap_ms": 16.662031,
+          "p99_gap_ms": 16.683125,
+          "round_cpu_ms_per_frame": [
+            12.183620036789298,
+            12.448729378559465,
+            12.315960368509213,
+            12.32544783639399
+          ]
+        },
+        "flick": {
+          "gestures": 16,
+          "frames": 729,
+          "cpu_ms_per_frame": 13.13394430589849,
+          "gpu_ms_per_frame": 5.231884079561042,
+          "cpu_with_sf_ms_per_frame": 17.63321979835391,
+          "gap_count": 18,
+          "gaps_over_25_ms": 0,
+          "p95_gap_ms": 16.679583,
+          "p99_gap_ms": 16.679583,
+          "round_cpu_ms_per_frame": [
+            12.998822956521737,
+            13.010258994505495,
+            13.259342629834252,
+            13.269526494505493
+          ]
+        }
+      },
+      "median_pss_mib": 111.748046875,
+      "idle_app_cpu_ms": [
+        0.0,
+        0.0,
+        0.0,
+        0.179635
+      ],
+      "temperature_c": [
+        23.8,
+        24.0,
+        24.1,
+        24.2
+      ]
+    },
+    "rust": {
+      "phases": {
+        "drag": {
+          "gestures": 32,
+          "frames": 2396,
+          "cpu_ms_per_frame": 2.891038101419032,
+          "gpu_ms_per_frame": 2.295730766694491,
+          "cpu_with_sf_ms_per_frame": 6.558140235392321,
+          "gap_count": 989,
+          "gaps_over_25_ms": 0,
+          "p95_gap_ms": 16.662135,
+          "p99_gap_ms": 16.71526,
+          "round_cpu_ms_per_frame": [
+            2.9214372186978297,
+            2.8692753839732887,
+            2.908092036666667,
+            2.8652762876254183
+          ]
+        },
+        "flick": {
+          "gestures": 16,
+          "frames": 727,
+          "cpu_ms_per_frame": 2.7833385955983494,
+          "gpu_ms_per_frame": 1.9506791416781293,
+          "cpu_with_sf_ms_per_frame": 7.221428138927097,
+          "gap_count": 11,
+          "gaps_over_25_ms": 0,
+          "p95_gap_ms": 16.657083,
+          "p99_gap_ms": 16.657083,
+          "round_cpu_ms_per_frame": [
+            2.835273171270718,
+            2.701800049180328,
+            2.802620906077348,
+            2.7944995714285716
+          ]
+        }
+      },
+      "median_pss_mib": 74.0576171875,
+      "idle_app_cpu_ms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "temperature_c": [
+        24.0,
+        24.0,
+        24.2,
+        24.2
+      ]
+    }
+  },
+  "comparison": {
+    "drag": {
+      "cpu_ms_per_frame": {
+        "original_over_rust": 4.260887767329981,
+        "reduction_percent": 76.53071250391947
+      },
+      "gpu_ms_per_frame": {
+        "original_over_rust": 2.156637466897113,
+        "reduction_percent": 53.63152058010188
+      },
+      "cpu_with_sf_ms_per_frame": {
+        "original_over_rust": 2.452985972026511,
+        "reduction_percent": 59.23335838835395
+      }
+    },
+    "flick": {
+      "cpu_ms_per_frame": {
+        "original_over_rust": 4.718773463878553,
+        "reduction_percent": 78.80805239635175
+      },
+      "gpu_ms_per_frame": {
+        "original_over_rust": 2.6820833666474537,
+        "reduction_percent": 62.71555118549583
+      },
+      "cpu_with_sf_ms_per_frame": {
+        "original_over_rust": 2.441791216241849,
+        "reduction_percent": 59.046457643536954
+      }
+    }
+  }
+}

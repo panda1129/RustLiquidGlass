@@ -6,22 +6,23 @@ An Android liquid-glass bottom tab bar based on Kyant0’s AndroidLiquidGlass, r
 
 **项目采用 [Apache-2.0](LICENSE) 开源。** 这是个人项目，随缘维护，欢迎 fork 和修改。发布文件见 [Releases](https://github.com/panda1129/RustLiquidGlass/releases)。需要 Android 7.0（API 24）和 OpenGL ES 3.0，支持 arm64-v8a、armeabi-v7a 和 x86_64。
 
-## 同机性能实测
+## 骁龙 870 老机型上的流畅体验
 
-2026 年 12 月 9 日，在 vivo V2244A（Android 14、Snapdragon 865、60 Hz）对比原版 AndroidLiquidGlass 2.0.2 的 Backdrop Catalog 与 Rust **0.1.7**。使用同一壁纸和四标签拖动轨迹。每版采样 32 次慢拖和 16 次快甩，关闭录屏。以下为 0.1.7 的性能基线。
+**骁龙 870 老机型也能流畅运行 Rust 液态玻璃底栏。** 在 vivo S16 的稳定慢拖采样区间，Rust 示例保持约 60 FPS，P95 呈现间隔为 **16.662 ms**，989 个间隔中超过 25 ms 的次数为 **0**。
 
-| 指标 | 原版 | Rust 0.1.7 | 降幅 |
-| --- | ---: | ---: | ---: |
-| 慢拖 · 应用 CPU 时间 / 呈现帧 | 12.85 ms | 2.98 ms | **76.8%** |
-| 慢拖 · 整机 GPU 忙时 / 呈现帧 | 4.95 ms | 2.85 ms | **42.5%** |
-| 快甩 · 应用 CPU 时间 / 呈现帧 | 13.68 ms | 2.83 ms | **79.3%** |
-| 快甩 · 整机 GPU 忙时 / 呈现帧 | 5.27 ms | 2.63 ms | **50.1%** |
-| 热身后进程 PSS 中位数 | 115.96 MiB | 73.23 MiB | **36.8%** |
-| 稳定慢拖 · P95 呈现间隔 | 16.668 ms | 16.665 ms | |
-| 稳定慢拖 · P99 呈现间隔 | 16.694 ms | 16.692 ms | |
-| 稳定慢拖 · 呈现间隔超过 25 ms | 0 / 999 | 0 / 984 | |
+2026 年 12 月 10 日，在 vivo S16（V2244A、骁龙 870、Android 14、实际 60 Hz）对比原版 AndroidLiquidGlass 2.0.2 的 Backdrop Catalog 与 Rust **0.2.3**。两版使用同一壁纸、相同四标签手势坐标，按原版、Rust、Rust、原版的顺序重复两组。每版四轮，共 32 次慢拖、16 次快甩，关闭录屏。机型与处理器对应关系见 [vivo 官方参数](https://www.vivo.com.cn/vivo/param/s16)。
 
-CPU 使用 Perfetto 累计应用线程运行时间。GPU 使用 Qualcomm KGSL 整机计数，包含系统合成。原版页面多显示一组静止的三标签底栏，因此表格反映两套示例的整体成本。两版在本轮均稳定维持约 60 Hz，帧间隔差异很小。功耗、电池续航、120 Hz 实机表现和触控到显示延迟暂无实测数据。
+| 指标 | 原版 | Rust 0.2.3 | 原版 / Rust | 降幅 |
+| --- | ---: | ---: | ---: | ---: |
+| 快甩 · 应用累计 CPU 时间 / 呈现帧 | 13.134 ms | 2.783 ms | **4.72 倍** | **78.8%** |
+| 快甩 · 整机 GPU 忙时估计值 / 呈现帧 | 5.232 ms | 1.951 ms | **2.68 倍** | **62.7%** |
+| 慢拖 · 应用累计 CPU 时间 / 呈现帧 | 12.318 ms | 2.891 ms | **4.26 倍** | **76.5%** |
+| 慢拖 · 整机 GPU 忙时估计值 / 呈现帧 | 4.951 ms | 2.296 ms | **2.16 倍** | **53.6%** |
+| 热身后进程 PSS 中位数 | 111.75 MiB | 74.06 MiB | 1.51 倍 | **33.7%** |
+
+两版在稳定慢拖区间均约 60 FPS，原版同区间的 997 个间隔中超过 25 ms 的次数也为 0。CPU 按 Perfetto 累计应用各线程的运行时间，GPU 按 Qualcomm KGSL 整机计数估计忙时并包含系统合成。倍数列表示原版开销除以 Rust 开销。
+
+本轮比较原版 Catalog 页面与 Rust NativeActivity 四标签样例的整页成本，原版页面另有一条静止三标签底栏。被测 Rust 使用保留原版壁纸的本地 0.2.3 构建，公开安装包使用自制素材。Compose 宿主接入后的性能、功耗、电池续航、120 Hz 和触控到显示延迟仍待实测。[0.2.3 完整测试报告与逐手势数据](docs/benchmark-v023.md) · [0.1.7 历史基线](docs/benchmark.md)
 
 ## Jetpack Compose 接入
 
@@ -58,7 +59,7 @@ cargo test --locked
 
 Windows GNU 主机可向第一条构建脚本传 `-HostGnuBin`，指向包含 `dlltool.exe` 和 `as.exe` 的目录。先生成 `dist/RustLiquidGlass-0.2.3.apk`，再构建 Compose 示例，后者从前者提取三个 ABI 的 Rust 库并编译 Android 桥接层。[Compose 构建与验收](compose-sample/README.md) · [Android 接入](APP接入.md)
 
-开源样例的 NativeActivity 壁纸与标签图案使用自制素材。性能表记录的是旧版使用相同壁纸的同机对照，详细口径见 [测试记录](docs/benchmark.md)。
+开源样例的 NativeActivity 壁纸与标签图案使用自制素材。性能表记录的是本地同壁纸构建的同机对照，详细口径和 APK 标识见 [测试记录](docs/benchmark-v023.md)。
 
 ![vivo 实机按压效果，左为 0.2.2，右为 0.2.3](docs/vivo-glass-comparison.png)
 
