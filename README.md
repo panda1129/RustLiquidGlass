@@ -4,7 +4,7 @@
 
 An Android liquid-glass bottom tab bar based on Kyant0’s AndroidLiquidGlass, rewritten in Rust/GLES. Android Views and Jetpack Compose can host the same compiled component.
 
-**项目目前闭源。** 预编译组件和演示安装包见 [Releases](https://github.com/panda1129/RustLiquidGlass/releases)。需要 Android 7.0（API 24）和 OpenGL ES 3.0，支持 arm64-v8a、armeabi-v7a 和 x86_64。
+**项目采用 [Apache-2.0](LICENSE) 开源。** 这是个人项目，随缘维护，欢迎 fork 和修改。发布文件见 [Releases](https://github.com/panda1129/RustLiquidGlass/releases)。需要 Android 7.0（API 24）和 OpenGL ES 3.0，支持 arm64-v8a、armeabi-v7a 和 x86_64。
 
 ## 同机性能实测
 
@@ -34,6 +34,34 @@ CPU 使用 Perfetto 累计应用线程运行时间。GPU 使用 Qualcomm KGSL �
 
 示例在 vivo 上验证了 Compose 的背景合成和横拖切换。独立的 Compose 工程已使用预编译 AAR 构建通过。接入实际应用后，背景读回和上传成本取决于页面和采样策略。
 
+## 从源码构建
+
+需要 Rust（支持 Edition 2024）、JDK 21、Android SDK Platform 36、Build Tools 36.0.0 和 NDK r28c。当前打包脚本支持 Windows。
+
+将工具放到同一个目录，或在调用脚本时用 `-ToolRoot` 指向自己的工具根目录。
+
+| 目录（相对于工具根目录） | 内容 |
+| --- | --- |
+| `android-ndk-r28c/` | NDK r28c |
+| `build-tools/android-16/` | Build Tools 36.0.0 |
+| `platforms/android-36/` | SDK Platform 36 |
+| `platform-tools/` | ADB，Compose 构建脚本会引用 |
+| `jdk-21.0.13.1+2/` | JDK 21，Compose 构建脚本使用该目录名 |
+
+```powershell
+$glassTools = Join-Path $env:LOCALAPPDATA 'RustGlassAndroid'
+rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+cargo test --locked
+./scripts/build-android.ps1 -ToolRoot $glassTools
+./compose-sample/build.ps1 -RustGlassAndroid $glassTools
+```
+
+Windows GNU 主机可向第一条构建脚本传 `-HostGnuBin`，指向包含 `dlltool.exe` 和 `as.exe` 的目录。先生成 `dist/RustLiquidGlass-0.2.3.apk`，再构建 Compose 示例，后者从前者提取三个 ABI 的 Rust 库并编译 Android 桥接层。[Compose 构建与验收](compose-sample/README.md) · [Android 接入](APP接入.md)
+
+开源样例的 NativeActivity 壁纸与标签图案使用自制素材。性能表记录的是旧版使用相同壁纸的同机对照，详细口径见 [测试记录](docs/benchmark.md)。
+
+![vivo 实机按压效果，左为 0.2.2，右为 0.2.3](docs/vivo-glass-comparison.png)
+
 ## 第三方署名
 
-AndroidLiquidGlass 由 Kyant0 开发（Copyright 2025 Kyant）。折射与色散公式修改自上游着色器，手势和弹簧行为参考原版底栏，示例使用原 Catalog 壁纸及源于 `FlightIcon.kt` 的图标。弹簧模拟、时长估算和 LSQ2 速度估算改写自 AndroidX Compose（Copyright 2020 The Android Open Source Project）。上游相关部分适用 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)，预编译组件附有许可文本和署名。演示标签使用栅格化的 Roboto 字形。
+本项目基于 Kyant0 的 AndroidLiquidGlass，部分动画算法改写自 AndroidX。详见 [ATTRIBUTION.md](ATTRIBUTION.md)、[NOTICE](NOTICE) 和 [LICENSE](LICENSE)。
