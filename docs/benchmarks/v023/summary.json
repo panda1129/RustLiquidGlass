@@ -107,29 +107,35 @@
     "drag": {
       "cpu_ms_per_frame": {
         "original_over_rust": 4.260887767329981,
-        "reduction_percent": 76.53071250391947
+        "reduction_percent": 76.53071250391947,
+        "efficiency_increase_percent": 326.0887767329981
       },
       "gpu_ms_per_frame": {
         "original_over_rust": 2.156637466897113,
-        "reduction_percent": 53.63152058010188
+        "reduction_percent": 53.63152058010188,
+        "efficiency_increase_percent": 115.66374668971129
       },
       "cpu_with_sf_ms_per_frame": {
         "original_over_rust": 2.452985972026511,
-        "reduction_percent": 59.23335838835395
+        "reduction_percent": 59.23335838835395,
+        "efficiency_increase_percent": 145.29859720265108
       }
     },
     "flick": {
       "cpu_ms_per_frame": {
         "original_over_rust": 4.718773463878553,
-        "reduction_percent": 78.80805239635175
+        "reduction_percent": 78.80805239635175,
+        "efficiency_increase_percent": 371.8773463878553
       },
       "gpu_ms_per_frame": {
         "original_over_rust": 2.6820833666474537,
-        "reduction_percent": 62.71555118549583
+        "reduction_percent": 62.71555118549583,
+        "efficiency_increase_percent": 168.20833666474536
       },
       "cpu_with_sf_ms_per_frame": {
         "original_over_rust": 2.441791216241849,
-        "reduction_percent": 59.046457643536954
+        "reduction_percent": 59.046457643536954,
+        "efficiency_increase_percent": 144.17912162418492
       }
     }
   }
