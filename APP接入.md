@@ -16,6 +16,7 @@ glass.setTabs(Arrays.asList(
 ), selectedIndex);
 glass.setOnSelectionChangedListener(this::navigateToTab);
 glass.setBackdropSource(pageView);
+glass.setBackdropScale(0.5f);
 glass.setMaterial(0.32f, 12f);
 ```
 
@@ -28,6 +29,7 @@ glass.setMaterial(0.32f, 12f);
 | `setOnSelectionChangedListener(listener)` | 处理点选、拖动或无障碍选择带来的标签变化 |
 | `setMaterial(tint, blurDp)` | 染色比例 0–1，模糊 0–24 dp。降低染色会保留更多背景颜色。0 dp 模糊保留背景细节及折射，同时跳过背景模糊 pass |
 | `setImmersiveLightEnabled(enabled)` | 默认开启斜面高光和随触点移动的轮廓反射。关闭后使用 0.2.0 光感 |
+| `setBackdropScale(scale)` | 软件 View 背景捕获比例，范围 0.25–1。默认 0.5，适合带模糊的底栏，追求无模糊细节时可调高 |
 | `submitBackdropRgba(width, height, pixels)` | 接收从上到下紧密排列的、不透明 RGBA8。像素覆盖与玻璃 View 相同的坐标范围，可降采样。提交会复制数据，并切换为调用方负责更新背景 |
 
 开启 R8 压缩的宿主需保留 JNI 绑定类名与 native 方法名。

@@ -33,7 +33,7 @@ An Android liquid-glass bottom tab bar based on Kyant0’s AndroidLiquidGlass, r
 
 1. 将 `RustLiquidGlass-0.2.3.aar` 放进应用模块的 `libs/`，添加 Gradle 依赖 `implementation(files("libs/RustLiquidGlass-0.2.3.aar"))`。库使用 Java 17 字节码。
 2. 用 `AndroidView` 承载 `dev.rustliquidglass.host.LiquidGlassView`。用 `setTabs` 提供标签，通过 `setOnSelectionChangedListener` 和 `setSelectedTab` 同步导航状态。
-3. Compose 可用 `GraphicsLayer` 裁出底栏背后的页面，把从上到下紧密排列的不透明 RGBA8 传给 `submitBackdropRgba(width, height, pixels)`。Views 可用 `setBackdropSource` 和 `invalidateBackdrop`。
+3. Compose 可用 `GraphicsLayer` 裁出底栏背后的页面，把从上到下紧密排列的不透明 RGBA8 传给 `submitBackdropRgba(width, height, pixels)`。Views 可用 `setBackdropSource` 和 `invalidateBackdrop`。Views 默认以 0.5 倍分辨率捕获背景，可用 `setBackdropScale` 在画质和上传开销之间调整。
 4. 随宿主生命周期转发 `onResume()` 和 `onPause()`。用 `setMaterial(tint, blurDp)` 调节染色和模糊，用 `setImmersiveLightEnabled` 切换交互光感。
 
 示例在 vivo 上验证了 Compose 的背景合成和横拖切换。独立的 Compose 工程已使用预编译 AAR 构建通过。接入实际应用后，背景读回和上传成本取决于页面和采样策略。

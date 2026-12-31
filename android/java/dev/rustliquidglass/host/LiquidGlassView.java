@@ -62,6 +62,9 @@ public final class LiquidGlassView extends GLSurfaceView {
     private IntConsumer selectionChanged = index -> {};
     private View backdropSource;
     private Bitmap capture;
+    // A half-size source keeps software Canvas rasterization and texture uploads
+    // small while the GPU still blurs this texture at half resolution again.
+    private float backdropScale = 0.5f;
     private ByteBuffer backdropPixels;
     private int backdropWidth;
     private int backdropHeight;
@@ -158,6 +161,24 @@ public final class LiquidGlassView extends GLSurfaceView {
         invalidateBackdrop();
     }
 
+    /**
+     * Set the software-capture resolution from 0.25 to 1.0 of the overlay size.
+     * Half size is the default and works well for blurred glass. Use full size
+     * when crisp, unblurred background detail matters more than capture cost.
+     */
+    public void setBackdropScale(float scale) {
+        if (!(scale >= 0.25f && scale <= 1f)) {
+            throw new IllegalArgumentException("Backdrop scale must be 0.25–1");
+        }
+        if (backdropScale == scale) return;
+        backdropScale = scale;
+        if (capture != null) {
+            capture.recycle();
+            capture = null;
+        }
+        invalidateBackdrop();
+    }
+
     /** Request a fresh source crop after scroll, layout, or content changes. */
     public void invalidateBackdrop() {
         if (backdropSource == null || capturePosted) return;
@@ -179,17 +200,20 @@ public final class LiquidGlassView extends GLSurfaceView {
         int[] sourcePosition = new int[2];
         getLocationInWindow(glassPosition);
         source.getLocationInWindow(sourcePosition);
-        if (capture == null || capture.getWidth() != width || capture.getHeight() != height) {
+        int captureWidth = Math.max(1, Math.round(width * backdropScale));
+        int captureHeight = Math.max(1, Math.round(height * backdropScale));
+        if (capture == null || capture.getWidth() != captureWidth || capture.getHeight() != captureHeight) {
             if (capture != null) capture.recycle();
-            capture = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+            capture = Bitmap.createBitmap(captureWidth, captureHeight, Bitmap.Config.ARGB_8888);
         }
         capture.eraseColor(0);
         Canvas canvas = new Canvas(capture);
+        canvas.scale(backdropScale, backdropScale);
         canvas.translate(sourcePosition[0] - glassPosition[0] - source.getScrollX(),
                          sourcePosition[1] - glassPosition[1] - source.getScrollY());
         source.draw(canvas);
-        capture.copyPixelsToBuffer(backdropBuffer(width, height));
-        publishBackdrop(width, height);
+        capture.copyPixelsToBuffer(backdropBuffer(captureWidth, captureHeight));
+        publishBackdrop(captureWidth, captureHeight);
     }
 
     /**
